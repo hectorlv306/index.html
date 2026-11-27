@@ -1,0 +1,260 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astronomia</title>
+    <style>
+        /* Configuración general y fondo blanco */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #b90fab;
+            color: #333333;
+            line-height: 1.8;
+        }
+
+        /* Menú de navegación */
+        header {
+            background-color: #1592b8;
+            border-bottom: 1px solid #94c707;
+            padding: 20px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #07ce17;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1c74bb;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #0066cc;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #7117a5;
+        }
+
+        /* Pequeño carrusel de imágenes */
+        .carousel {
+            position: relative;
+            max-width: 700px;
+            height: 320px;
+            margin: 0 auto 50px auto;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid #4245e7;
+        }
+
+        .carousel-images {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .carousel-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(4, 153, 12, 0.85);
+            color: #222222;
+            border: 1px solid #cccccc;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background-color: #a70d9a00;
+        }
+
+        .prev { left: 15px; }
+        .next { right: 15px; }
+
+        /* Sección de los 5 párrafos grandes */
+        .contenido h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #13bea2;
+            font-size: 2.2rem;
+        }
+
+        .contenido p {
+            margin-bottom: 25px;
+            text-align: justify;
+            font-size: 1.05rem;
+            color: #081194;
+        }
+
+        /* Dos botones básicos de redirección */
+        .botones-accion {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 45px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primario {
+            background-color: #9abd1e;
+            color: #ffffff;
+            border: 2px solid #0066cc;
+        }
+
+        .btn-primario:hover {
+            background-color: #1bc089;
+            border-color: #004c99;
+        }
+
+        .btn-secundario {
+            background-color: #ffffff;
+            color: #013f25;
+            border: 2px solid #0066cc;
+        }
+
+        .btn-secundario:hover {
+            background-color: #f0f7ff;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666666;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de navegación -->
+    <header>
+        <a href="#inicio" class="logo">Mi Sitio Web</a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#articulos">Artículos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container" id="inicio">
+
+        <!-- Pequeño carrusel de imágenes -->
+        <section class="carousel" id="galeria">
+            <div class="carousel-images" id="slideContainer">
+                <img src="img14.webp" alt="">
+                <img src="img17.webp">
+                <img src="img16.webp">
+            </div>
+            <button class="carousel-btn prev" onclick="moverCarrusel(-1)">&#10094;</button>
+            <button class="carousel-btn next" onclick="moverCarrusel(1)">&#10095;</button>
+        </section>
+
+        <!-- 5 Párrafos grandes -->
+        <section class="contenido" id="articulos">
+            <h1>Bienvenidos a Nuestro Espacio Informativo</h1>
+
+            <p>
+            Las principales ramas de la astronomía incluyen la astronomía observacional, la astronomía teórica, la astrofísica, la cosmología, la astrobiología, la astrogeología y la mecánica celeste, cada una dedicada a estudiar distintos aspectos del universo.
+            </p>
+
+            <p>
+                Se trata de una de las ciencias más antiguas, y su práctica se remonta a la Antigüedad, pues los seres humanos han observado el cielo y los astros desde tiempos prehistóricos. 
+            </p>
+
+            <p>
+                Además, la astronomía también ha contribuido al desarrollo de tecnologías como los telescopios espaciales y los sistemas de posicionamiento global (GPS). 
+            </p>
+                Algunos de los estudiosos de la astronomía más importantes de la historia fueron la egipcia Hipatia (c. 355 a 370-415), el polaco Nicolás Copérnico (1473-1543), el italiano Galileo Galilei (1564-1642), 
+            <p>
+                La astronomía estudia los cuerpos celestes y los fenómenos cósmicos que se manifiestan en el universo. Su ámbito de investigación abarca desde estrellas y planetas cercanos hasta galaxias distantes.
+            </p>
+                Las estrellas constituyen uno de sus principales objetos de estudio. Los astrónomos investigan la formación, evolución y extinción de las estrellas, así como las distintas fases de su ciclo de vida
+            <p>
+                La exploración de los planetas es otra área central de la astronomía. Estos estudios incluyen los planetas del sistema solar y también exoplanetas en otras galaxias. La comprensión de la formación y las características de los planetas aporta información sobre la dinámica de los sistemas solares y las posibilidades del desarrollo de vida en otros lugares del universo.
+            </p>
+        </section>
+
+        <!-- Dos botones básicos que direccionan -->
+        <section class="botones-accion" id="contacto">
+            <a href="https://www.google.com" target="_blank" class="btn btn-primario">Ir a Google</a>
+            <a href="#inicio" class="btn btn-secundario">Volver Arriba</a>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 Mi Sitio Web. Todos los derechos reservados.</p>
+        <p>Desarrollado con HTML5 y CSS3 en Visual Studio Code.</p>
+    </footer>
+
+    <!-- Script mínimo para el funcionamiento del carrusel -->
+    <script>
+        let indiceActual = 0;
+
+        function moverCarrusel(direccion) {
+            const contenedor = document.getElementById('slideContainer');
+            const totalImagenes = contenedor.children.length;
+            
+            indiceActual = (indiceActual + direccion + totalImagenes) % totalImagenes;
+            contenedor.style.transform = `translateX(-${indiceActual * 100}%)`;
+        }
+    </script>
+
+</body>
+</html>
